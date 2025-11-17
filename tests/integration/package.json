@@ -1,0 +1,13 @@
+{
+  "name": "@insightflow/tests",
+  "version": "1.0.0",
+  "description": "Integration tests for InsightFlow",
+  "type": "module",
+  "scripts": {
+    "integration": "echo 'Integration tests not yet implemented'"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  }
+}
+

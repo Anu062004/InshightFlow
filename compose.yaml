@@ -1,0 +1,26 @@
+# InsightFlow - Docker Compose for Linera Buildathon
+# Based on linera-io/buildathon-template
+
+services:
+  insightflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: insightflow
+    volumes:
+      - .:/build
+    ports:
+      - "5173:5173"   # Frontend
+      - "8080:8080"   # Linera faucet
+      - "9001:9001"   # Localnet validator's proxy
+      - "13001:13001" # Localnet validator
+    environment:
+      - NODE_ENV=development
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5173"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+    command: /bin/bash run.bash
+
